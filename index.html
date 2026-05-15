@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jessica Vanessa Martinez | Business Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141a2c;
+      --accent: #ff6b4a;
+      --accent-soft: rgba(255, 107, 74, 0.15);
+      --text: #f5f5f7;
+      --muted: #a5a8b8;
+      --border: #262b3f;
+      --chip: #1f2538;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition: 0.25s ease;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #1b2340 0, #050712 55%, #020308 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 32px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(145deg, #151b2d, #101626);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px 24px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 107, 74, 0.12), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .title {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .contact {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact a {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: var(--chip);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .chip--accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(255, 107, 74, 0.4);
+      font-weight: 500;
+    }
+
+    .section {
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .item {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 8, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition), background var(--transition);
+      cursor: default;
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 107, 74, 0.45);
+      background: rgba(10, 14, 30, 0.95);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .item-role {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .item-org {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .item-bullets {
+      margin-left: 16px;
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .item-bullets li {
+      margin-bottom: 2px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+    }
+
+    .pill--strong {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 107, 74, 0.4);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .skill {
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .lang-list,
+    .hobby-list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .lang-list li,
+    .hobby-list li {
+      margin-bottom: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 14, 30, 0.8);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition);
+    }
+
+    .tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(255, 107, 74, 0.7);
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-top: 4px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(255, 107, 74, 0.8);
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- LEFT COLUMN: PROFILE + EXPERIENCE + EDUCATION -->
+    <section class="card">
+      <header class="card-header">
+        <div class="identity">
+          <div class="name">Jessica Vanessa Martinez</div>
+          <div class="title">Business Analytics & Risk | Data‑Driven Leadership</div>
+          <p class="tagline">
+            Business Analytics professional with 9+ years in risk analysis, sales, and team leadership across
+            financial and retail sectors. Skilled at turning data into decisions and building high‑performance teams.
+          </p>
+          <div class="chips">
+            <span class="chip chip--accent">MSc Business Analytics – Trinity College Dublin</span>
+            <span class="chip">Higher Diploma in Data Analytics</span>
+            <span class="chip">Business Degree – UNAM</span>
+          </div>
+        </div>
+        <div class="contact">
+          <div><a href="tel:+353832053068">+353 83 205 3068</a></div>
+          <div><a href="mailto:jessica.mtzmarin@gmail.com">jessica.mtzmarin@gmail.com</a></div>
+          <div style="margin-top:6px;font-size:0.8rem;color:#a5a8b8;">
+            Dublin, Ireland<br />
+            Open to roles in Data, Risk & Analytics
+          </div>
+        </div>
+      </header>
+
+      <!-- EXPERIENCE -->
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <article class="item">
+            <div class="item-header">
+              <div class="item-role">Pension Consultant – Sales Advisor</div>
+              <div class="item-meta">Mar 2021 – Apr 2022 · Mexico City</div>
+            </div>
+            <div class="item-org">Retirement Fund Administration</div>
+            <ul class="item-bullets">
+              <li>Developed and managed a client portfolio, advising on Mexican retirement law, legal aspects, and withdrawal procedures.</li>
+              <li>Ranked among the top 50 consultants out of 1,000+ by consistently exceeding KPIs and sales targets.</li>
+              <li>Achieved the 2nd highest salary scheme within 8 months, starting from zero portfolio.</li>
+              <li>Trained and onboarded new team members, closing 3 deals during training sessions.</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill pill--strong">Sales Strategy</span>
+              <span class="pill">Client Advisory</span>
+              <span class="pill">KPI‑Driven Performance</span>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div class="item-role">Sales Manager</div>
+              <div class="item-meta">Aug 2015 – Feb 2020 · Mexico</div>
+            </div>
+            <div class="item-org">Fantasías Miguel – Retail</div>
+            <ul class="item-bullets">
+              <li>Managed office operations, business finance, cash handling, and customer service support.</li>
+              <li>Led recruitment, training, and development of new employees; supported the sales team in achieving daily targets.</li>
+              <li>Used mathematics and statistics to analyze sales data, identify trends, and forecast future sales.</li>
+              <li>Drove a 25% increase in quarterly revenue and improved inventory management across multiple product lines.</li>
+              <li>Contributed to the company being recognized as one of the best places to work in Mexico.</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill pill--strong">Team Leadership</span>
+              <span class="pill">Sales Forecasting</span>
+              <span class="pill">Operational Excellence</span>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div class="item-role">Fraud Risk Analyst</div>
+              <div class="item-meta">Feb 2012 – Aug 2015 · Mexico</div>
+            </div>
+            <div class="item-org">Banamex – Financial Sector</div>
+            <ul class="item-bullets">
+              <li>Analyzed high‑risk accounts using fraud information systems to prevent financial loss and unauthorized access.</li>
+              <li>Ensured adherence to governance, legal, and compliance standards in fraud‑related processes.</li>
+              <li>Conducted account validations and implemented a customer outreach initiative.</li>
+              <li>Led a team of 7, improving productivity by 15% and reducing fraud‑related risks.</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill pill--strong">Fraud Risk Analysis</span>
+              <span class="pill">Governance & Compliance</span>
+              <span class="pill">Team Management</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <article class="item">
+            <div class="item-header">
+              <div class="item-role">MSc Business Analytics</div>
+              <div class="item-meta">Sep 2025 – Sep 2026 · Trinity College Dublin</div>
+            </div>
+            <ul class="item-bullets">
+              <li>Focus areas: mathematical foundations, data science, analytical skills, database analysis.</li>
+              <li>Programming in Python and R; data visualization using SQL, Tableau, and SPSS.</li>
+            </ul>
+            <div class="pill-row">
+              <span class="pill pill--strong">Business Analytics</span>
+              <span class="pill">Python & R</span>
+              <span class="pill">SQL & Tableau</span>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div class="item-role">Higher Diploma in Data Analytics</div>
+              <div class="item-meta">Aug 2023 – Aug 2024 · City Colleges</div>
+            </div>
+            <ul class="item-bullets">
+              <li>First Class in Data Science.</li>
+              <li>Developed strong foundations in data analysis, statistics, and applied analytics.</li>
+            </ul>
+          </article>
+
+          <article class="item">
+            <div class="item-header">
+              <div class="item-role">Bachelor’s Degree in Business</div>
+              <div class="item-meta">Aug 2007 – Apr 2012 · UNAM, Mexico</div>
+            </div>
+            <ul class="item-bullets">
+              <li>Average grade: 8.83/10.</li>
+              <li>Built a solid foundation in business, finance, and organizational management.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- RIGHT COLUMN: SKILLS, LANGUAGES, INTERESTS, INTERACTIVE FILTERS -->
+    <aside class="card">
+      <div class="section">
+        <h2 class="section-title">Interactive Profile</h2>
+        <div class="tabs">
+          <button class="tab active" data-target="tab-skills">Skills</button>
+          <button class="tab" data-target="tab-focus">Career Focus</button>
+          <button class="tab" data-target="tab-summary">Summary</button>
+        </div>
+
+        <!-- TAB: SKILLS -->
+        <div id="tab-skills" class="tab-panel">
+          <h3 style="font-size:0.95rem;margin-bottom:4px;">Core Technical Skills</h3>
+          <div class="skills-grid">
+            <span class="skill">Python</span>
+            <span class="skill">R</span>
+            <span class="skill">SQL</span>
+            <span class="skill">SPSS</span>
+            <span class="skill">Tableau</span>
+            <span class="skill">Excel</span>
+            <span class="skill">Visual Studio Code</span>
+            <span class="skill">Data Science</span>
+            <span class="skill">Data Interpretation</span>
+            <span class="skill">Reporting</span>
+          </div>
+
+          <h3 style="font-size:0.95rem;margin:10px 0 4px;">Leadership & Business Skills</h3>
+          <div class="skills-grid">
+            <span class="skill">Team Management</span>
+            <span class="skill">Talent Development</span>
+            <span class="skill">KPI‑Driven Performance</span>
+            <span class="skill">Decision‑Making</span>
+            <span class="skill">Client Advisory</span>
+            <span class="skill">Sales Strategy</span>
+            <span class="skill">Risk Analysis</span>
+          </div>
+        </div>
+
+        <!-- TAB: CAREER FOCUS -->
+        <div id="tab-focus" class="tab-panel hidden">
+          <h3 style="font-size:0.95rem;margin-bottom:4px;">Target Roles</h3>
+          <ul class="hobby-list">
+            <li>Data Analyst / Business Data Analyst</li>
+            <li>Fraud Risk Analyst / Financial Crime Analyst</li>
+            <li>Business Intelligence / Reporting Analyst</li>
+            <li>Sales & Revenue Operations Analyst</li>
+            <li>People & Performance Analytics</li>
+          </ul>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Open to analytics‑driven roles in financial, retail, and tech sectors.
+          </div>
+        </div>
+
+        <!-- TAB: SUMMARY -->
+        <div id="tab-summary" class="tab-panel hidden">
+          <p style="font-size:0.88rem;color:var(--muted);">
+            I combine <strong>data analytics</strong>, <strong>risk expertise</strong>, and <strong>people leadership</strong> to drive
+            measurable impact. My background spans fraud risk in banking, sales management in retail, and pension consulting,
+            now strengthened by advanced training in Business Analytics and Data Analytics in Ireland.
+          </p>
+          <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">
+            I thrive in environments where data, strategy, and human performance intersect—designing solutions that are not
+            only analytically sound but also practical and people‑centric.
+          </p>
+        </div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <section class="section">
+        <h2 class="section-title">Languages</h2>
+        <ul class="lang-list">
+          <li><strong>Spanish:</strong> Native</li>
+          <li><strong>English:</strong> C1</li>
+          <li><strong>German:</strong> A1</li>
+        </ul>
+      </section>
+
+      <!-- INTERESTS -->
+      <section class="section">
+        <h2 class="section-title">Interests</h2>
+        <ul class="hobby-list">
+          <li>Exploring applications of Artificial Intelligence</li>
+          <li>Personal development & business podcasts</li>
+          <li>Neuroscience, cognitive processes, leadership</li>
+          <li>Travelling, hiking, reading</li>
+          <li>Exploring new cultures and cuisines</li>
+        </ul>
+      </section>
+
+      <p class="footer-note">
+        This interactive CV is a web version of Jessica Vanessa Martinez’s professional profile.  
+        Updated: May 2026.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const targetId = tab.getAttribute("data-target");
+        panels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== targetId);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
